@@ -46,12 +46,3 @@ nc $(minikube ip) 30080              # connect as a client
 4. `broadcast()` sends each message to every other client with `send()`.
 5. The list of clients is shared by all threads, so a `std::mutex` makes sure only one thread changes it at a time.
 
-## Interview prep: questions you may get
-
-- **Why TCP and not UDP?** TCP guarantees messages arrive in order and without loss, which a chat needs. UDP is faster but can drop or reorder packets.
-- **Why a mutex?** Several threads read and change the `clients` list. Without a lock, two threads could change it at the same time and corrupt it (a race condition).
-- **What does `detach()` do?** It lets the client thread run on its own, so `main` can go back to accepting new clients.
-- **What happens when a client disconnects?** `recv()` returns 0, the loop ends, and the client is removed from the list and its socket closed.
-- **Limitation?** One thread per client doesn't scale to thousands of clients. A bigger server would use `epoll` or a thread pool.
-- **Pod vs Deployment vs Service?** A pod runs the container. A Deployment keeps the chosen number of pods running and restarts them if they crash. A Service gives the pods a fixed address (here a NodePort, 30080) so clients can reach them.
-- **Why a multi-stage Dockerfile?** The first stage has the compiler; the final image only has the small binary, so it is much smaller.
