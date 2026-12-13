@@ -46,3 +46,4 @@ nc $(minikube ip) 30080              # connect as a client
 4. `broadcast()` sends each message to every other client with `send()`.
 5. The list of clients is shared by all threads, so a `std::mutex` makes sure only one thread changes it at a time.
 
+<img width="847" height="470" alt="image" src="https://github.com/user-attachments/assets/b95ca0b8-aec8-48ea-8a88-cba08aef01d1" />
